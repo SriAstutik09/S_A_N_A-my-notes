@@ -1,5 +1,7 @@
 # My Notes — Buku Catatan Harian & Pencatat Keuangan (Django Microservices)
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/SriAstutik09/my-notes)
+
 **My Notes** adalah aplikasi web buku catatan digital multi-user bergaya *"Buku Catatan Hidup"* yang menggabungkan **Catatan Harian** dan **Pencatat Keuangan** dalam satu ruang pribadi yang hangat, estetik, dan aman.
 
 Dibangun di atas arsitektur **4 Microservice Django 5.2 LTS** yang saling terisolasi database-nya, mendukung **Mode Terang & Malam** tanpa kedipan, **Dua Bahasa (Indonesia & Inggris)**, **Soft Delete & Tempat Sampah**, serta **Elemen 3D Interaktif (Three.js)** lengkap dengan fallback SVG.
