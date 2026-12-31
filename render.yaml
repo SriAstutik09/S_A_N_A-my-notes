@@ -1,8 +1,5 @@
-# Blueprint 1-Klik Deploy Gratis ke Render.com (Web App + Database Cloud Permanen)
-databases:
-  - name: s-a-n-a-mynotes-db
-    plan: free
-
+# Blueprint Deploy Gratis ke Render.com + Database Cloud Permanen (Tanpa Batas 30 Hari)
+# Isi CLOUD_DATABASE_URL saat deploy dengan Connection String gratis selamanya dari https://neon.tech atau https://supabase.com
 services:
   - type: web
     name: s-a-n-a-my-notes
@@ -22,9 +19,7 @@ services:
       - key: OWNER_USERNAMES
         value: "NurAlami,SriAstutik09,S_A_N_A"
       - key: CLOUD_DATABASE_URL
-        fromDatabase:
-          name: s-a-n-a-mynotes-db
-          property: connectionString
+        sync: false
       - key: WEB_SECRET_KEY
         generateValue: true
       - key: AUTH_SECRET_KEY

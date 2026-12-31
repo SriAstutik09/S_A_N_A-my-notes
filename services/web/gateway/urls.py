@@ -1,4 +1,5 @@
 from django.urls import path
+from django.views.generic.base import RedirectView
 
 from .views_auth import (
     health_view,
@@ -25,6 +26,7 @@ from .views_trash import (
 )
 
 urlpatterns = [
+    path("favicon.ico", RedirectView.as_view(url="/static/img/favicon.svg?v=2", permanent=False), name="favicon"),
     path("health/", health_view, name="health"),
     path("set-language/", set_language_view, name="set_language"),
     path("set-theme/", set_theme_view, name="set_theme"),
