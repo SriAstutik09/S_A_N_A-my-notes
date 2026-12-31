@@ -104,7 +104,7 @@ def build_env(svc: dict) -> dict[str, str]:
     env["NOTES_SERVICE_URL"] = "http://127.0.0.1:8002"
     env["FINANCE_SERVICE_URL"] = "http://127.0.0.1:8003"
 
-    db_url = env.get(svc["db_env"]) or sqlite_url(svc["sqlite_file"])
+    db_url = env.get(svc["db_env"]) or env.get("CLOUD_DATABASE_URL") or sqlite_url(svc["sqlite_file"])
     env["DATABASE_URL"] = db_url
     return env
 

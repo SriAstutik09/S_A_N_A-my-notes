@@ -1,7 +1,11 @@
-# Blueprint 1-Klik Deploy Gratis ke Render.com
+# Blueprint 1-Klik Deploy Gratis ke Render.com (Web App + Database Cloud Permanen)
+databases:
+  - name: s-a-n-a-mynotes-db
+    plan: free
+
 services:
   - type: web
-    name: my-notes
+    name: s-a-n-a-my-notes
     runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
@@ -15,6 +19,10 @@ services:
         value: ".onrender.com,.hf.space,.koyeb.app,localhost,127.0.0.1"
       - key: CSRF_TRUSTED_ORIGINS
         value: "https://*.onrender.com,https://*.hf.space,https://*.koyeb.app"
+      - key: CLOUD_DATABASE_URL
+        fromDatabase:
+          name: s-a-n-a-mynotes-db
+          property: connectionString
       - key: WEB_SECRET_KEY
         generateValue: true
       - key: AUTH_SECRET_KEY

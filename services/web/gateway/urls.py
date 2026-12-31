@@ -24,8 +24,9 @@ urlpatterns = [
     path("register/", register_view, name="register"),
     path("login/", login_view, name="login"),
     path("logout/", logout_view, name="logout"),
-    # Notes (default home + /notes/)
+    # Notes (default home + /S_A_N_A/ + /notes/)
     path("", notes_list_view, name="home"),
+    path("S_A_N_A/", notes_list_view, name="sana_home"),
     path("notes/", notes_list_view, name="notes_list"),
     path("notes/create/", note_create_view, name="note_create"),
     path("notes/<int:note_id>/edit/", note_edit_view, name="note_edit"),
