@@ -123,3 +123,9 @@ REST_FRAMEWORK = {
 
 LOGIN_RATE_LIMIT_MAX_ATTEMPTS = int(os.environ.get("LOGIN_RATE_LIMIT_MAX_ATTEMPTS", "5"))
 LOGIN_RATE_LIMIT_WINDOW_SECONDS = int(os.environ.get("LOGIN_RATE_LIMIT_WINDOW_SECONDS", "900"))
+
+OWNER_USERNAMES = {
+    u.strip().lower()
+    for u in os.environ.get("OWNER_USERNAMES", "nuralami,sriastutik09,s_a_n_a").split(",")
+    if u.strip()
+}

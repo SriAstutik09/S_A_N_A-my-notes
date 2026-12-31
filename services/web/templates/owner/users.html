@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% load i18n mynotes_tags %}
+
+{% block title %}{% trans "Pengguna Aplikasi" %}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  {# Header Buku Tamu & Statistik Pengguna — Khusus Pemilik #}
+  <section class="folio-card folio-card-compact p-5 sm:p-6 pl-7 sm:pl-9">
+    <div class="washi-tape"></div>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+          <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+          {% trans "Panel Khusus Pemilik Aplikasi" %}
+        </span>
+        <h1 class="font-handwriting text-3xl sm:text-4xl font-bold mt-1">{% trans "Daftar Pengguna My Notes" %}</h1>
+        <p class="text-xs sm:text-sm opacity-75">
+          {% trans "Halaman ini hanya terlihat oleh Anda. Menampilkan username dan waktu login tanpa memperlihatkan password maupun isi catatan pribadi teman." %}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {# 3 Kartu Statistik Pemakai Aplikasi #}
+  <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="folio-card folio-card-compact tilt-card p-5 pl-7 border-l-4 border-l-pink-500" data-tilt-card>
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider opacity-75">{% trans "Total Orang Mencoba" %}</span>
+        <span class="w-8 h-8 rounded-xl bg-pink-100 text-pink-700 dark:bg-pink-500/20 dark:text-pink-300 flex items-center justify-center">
+          <i data-lucide="users" class="w-4 h-4"></i>
+        </span>
+      </div>
+      <p class="text-3xl font-bold num-tabular text-pink-600 dark:text-pink-400 mt-2">
+        {{ summary.total_users }}
+        <span class="text-xs font-semibold opacity-75">{% trans "akun" %}</span>
+      </p>
+    </div>
+
+    <div class="folio-card folio-card-compact tilt-card p-5 pl-7 border-l-4 border-l-emerald-500" data-tilt-card>
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider opacity-75">{% trans "Login Hari Ini (WIB)" %}</span>
+        <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 flex items-center justify-center">
+          <i data-lucide="user-check" class="w-4 h-4"></i>
+        </span>
+      </div>
+      <p class="text-3xl font-bold num-tabular text-emerald-600 dark:text-emerald-400 mt-2">
+        {{ summary.active_today }}
+        <span class="text-xs font-semibold opacity-75">{% trans "orang" %}</span>
+      </p>
+    </div>
+
+    <div class="folio-card folio-card-compact tilt-card p-5 pl-7 border-l-4 border-l-purple-500" data-tilt-card>
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider opacity-75">{% trans "Total Aktivitas Login" %}</span>
+        <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300 flex items-center justify-center">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </span>
+      </div>
+      <p class="text-3xl font-bold num-tabular text-purple-600 dark:text-purple-400 mt-2">
+        {{ summary.total_logins }}
+        <span class="text-xs font-semibold opacity-75">{% trans "kali" %}</span>
+      </p>
+    </div>
+  </section>
+
+  {# Pencarian Username #}
+  <section class="folio-card folio-card-compact p-4 pl-6 sm:pl-7">
+    <form method="get" action="{% url 'owner_users' %}" class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+      <div class="relative flex-1">
+        <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-pink-500 pointer-events-none"></i>
+        <input type="text"
+               name="q"
+               value="{{ search_q }}"
+               placeholder="{% trans 'Cari username atau nama panggilan...' %}"
+               class="w-full pl-9 pr-3 py-2 rounded-xl border border-pink-200 dark:border-purple-400/30 bg-pink-50/30 dark:bg-[#17121F]/70 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+      </div>
+      <div class="flex gap-2">
+        <button type="submit"
+                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-pink-500 hover:bg-pink-600 transition-colors cursor-pointer">
+          {% trans "Cari" %}
+        </button>
+        {% if search_q %}
+        <a href="{% url 'owner_users' %}"
+           class="px-3 py-2 rounded-xl text-xs font-semibold border border-pink-200 dark:border-purple-400/30">✕</a>
+        {% endif %}
+      </div>
+    </form>
+  </section>
+
+  {# Tabel Daftar Username yang Mendaftar & Login (Tanpa Password) #}
+  <section class="folio-card folded-corner p-5 pl-10 sm:pl-12">
+    <div class="binder-holes" aria-hidden="true">
+      <span class="binder-hole"></span>
+      <span class="binder-hole"></span>
+      <span class="binder-hole"></span>
+      <span class="binder-hole"></span>
+    </div>
+
+    <h2 class="font-handwriting text-2xl sm:text-3xl font-bold mb-3">{% trans "Buku Tamu Pengguna" %}</h2>
+
+    {% if users_list %}
+    {# Desktop Table #}
+    <div class="hidden md:block overflow-x-auto">
+      <table class="w-full text-left text-sm ledger-table border-collapse">
+        <thead>
+          <tr class="text-xs uppercase tracking-wider">
+            <th class="py-3 px-3 font-bold">#</th>
+            <th class="py-3 px-3 font-bold">{% trans "Username" %}</th>
+            <th class="py-3 px-3 font-bold">{% trans "Nama Panggilan" %}</th>
+            <th class="py-3 px-3 font-bold">{% trans "Pertama Daftar (WIB)" %}</th>
+            <th class="py-3 px-3 font-bold">{% trans "Terakhir Login (WIB)" %}</th>
+            <th class="py-3 px-3 font-bold text-right">{% trans "Jumlah Login" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users_list %}
+          <tr>
+            <td class="py-3 px-3 text-xs num-tabular opacity-70">{{ forloop.counter }}</td>
+            <td class="py-3 px-3 font-bold">
+              <span class="text-pink-600 dark:text-pink-400">@{{ u.username }}</span>
+              {% if u.is_owner %}
+              <span class="ml-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                {% trans "Pemilik" %}
+              </span>
+              {% endif %}
+            </td>
+            <td class="py-3 px-3">
+              {% if u.first_name %}{{ u.first_name }}{% else %}<span class="opacity-45">—</span>{% endif %}
+            </td>
+            <td class="py-3 px-3 text-xs num-tabular whitespace-nowrap">{{ u.date_joined|wib_datetime }}</td>
+            <td class="py-3 px-3 text-xs num-tabular whitespace-nowrap">{{ u.last_login|wib_datetime }}</td>
+            <td class="py-3 px-3 text-right">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold num-tabular bg-purple-100 text-purple-800 dark:bg-purple-500/20 dark:text-purple-200">
+                {{ u.login_count }}×
+              </span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {# Mobile Cards (< 768px) #}
+    <div class="md:hidden divide-y divide-pink-200/70 dark:divide-purple-400/20">
+      {% for u in users_list %}
+      <article class="py-3.5 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="font-bold text-sm">
+            <span class="text-pink-600 dark:text-pink-400">@{{ u.username }}</span>
+            {% if u.first_name %}
+            <span class="font-normal opacity-80">({{ u.first_name }})</span>
+            {% endif %}
+            {% if u.is_owner %}
+            <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+              {% trans "Pemilik" %}
+            </span>
+            {% endif %}
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-xs font-bold num-tabular bg-purple-100 text-purple-800 dark:bg-purple-500/20 dark:text-purple-200">
+            {{ u.login_count }}×
+          </span>
+        </div>
+        <div class="text-[11px] opacity-75 num-tabular space-y-0.5">
+          <p>{% trans "Pertama Daftar (WIB)" %}: {{ u.date_joined|wib_datetime }}</p>
+          <p>{% trans "Terakhir Login (WIB)" %}: {{ u.last_login|wib_datetime }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="py-8 text-center opacity-75">
+      <p class="text-sm">{% trans "Belum ada pengguna yang cocok dengan pencarian." %}</p>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -3,7 +3,7 @@ from __future__ import annotations
 from django.conf import settings
 from django.contrib import messages
 from django.db import connection
-from django.http import HttpResponseNotAllowed, JsonResponse
+from django.http import Http404, HttpResponseNotAllowed, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import translation
@@ -12,6 +12,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from .api_client import call_service
+from .decorators import session_login_required
 
 
 def _safe_next_url(request, fallback_name: str = "notes_list") -> str:
@@ -129,6 +130,7 @@ def register_view(request):
                 request.session["username"] = user.get("username", username)
                 request.session["first_name"] = user.get("first_name", first_name)
                 request.session["email"] = user.get("email", email)
+                request.session["is_owner"] = bool(user.get("is_owner", False))
                 messages.success(request, _("Selamat datang di My Notes! Buku catatan pribadimu sudah siap."))
                 return redirect("notes_list")
 
@@ -189,6 +191,7 @@ def login_view(request):
                 request.session["username"] = user.get("username", username)
                 request.session["first_name"] = user.get("first_name", "")
                 request.session["email"] = user.get("email", "")
+                request.session["is_owner"] = bool(user.get("is_owner", False))
                 messages.success(request, _("Selamat datang kembali!"))
                 return redirect(_safe_next_url(request, fallback_name="notes_list"))
 
@@ -222,3 +225,40 @@ def logout_view(request):
         request.session["ui_lang"] = keep_lang
     messages.info(request, _("Anda telah keluar dari buku catatan."))
     return redirect("login")
+
+
+@session_login_required
+def owner_users_view(request):
+    user_id = request.session["user_id"]
+    q = (request.GET.get("q") or "").strip()
+    params = {"q": q} if q else None
+
+    resp = call_service("auth_service", "GET", "/api/auth/owner/users/", user_id=user_id, params=params)
+    if resp.status_code in (403, 404):
+        # Sembunyikan halaman sepenuhnya dari teman/user biasa
+        raise Http404(_("Halaman tidak ditemukan."))
+
+    payload = {
+        "summary": {"total_users": 0, "active_today": 0, "total_logins": 0},
+        "count": 0,
+        "results": [],
+    }
+    service_down = False
+    if resp.ok and isinstance(resp.data, dict):
+        payload.update(resp.data)
+    elif resp.service_unavailable:
+        service_down = True
+        messages.error(request, resp.error_message)
+
+    return render(
+        request,
+        "owner/users.html",
+        {
+            "page_section": "owner_users",
+            "summary": payload["summary"],
+            "users_list": payload["results"],
+            "filtered_count": payload["count"],
+            "search_q": q,
+            "service_down": service_down,
+        },
+    )

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from django.conf import settings
 from django.utils.translation import get_language
 
 
@@ -15,11 +16,19 @@ def ui_preferences(request) -> dict:
     user_id = request.session.get("user_id")
     current_user = None
     if user_id:
+        uname = request.session.get("username", "")
+        session_owner = request.session.get("is_owner")
+        is_owner = (
+            bool(session_owner)
+            if session_owner is not None
+            else (uname.strip().lower() in getattr(settings, "OWNER_USERNAMES", set()))
+        )
         current_user = {
             "id": user_id,
-            "username": request.session.get("username", ""),
+            "username": uname,
             "first_name": request.session.get("first_name", ""),
             "email": request.session.get("email", ""),
+            "is_owner": is_owner,
         }
 
     return {

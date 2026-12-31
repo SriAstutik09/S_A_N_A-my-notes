@@ -1,6 +1,14 @@
 from django.urls import path
 
-from .views_auth import health_view, login_view, logout_view, register_view, set_language_view, set_theme_view
+from .views_auth import (
+    health_view,
+    login_view,
+    logout_view,
+    owner_users_view,
+    register_view,
+    set_language_view,
+    set_theme_view,
+)
 from .views_finance import (
     finance_dashboard_view,
     transaction_create_view,
@@ -41,9 +49,10 @@ urlpatterns = [
     path("trash/notes/<int:note_id>/restore/", note_restore_view, name="note_restore"),
     path("trash/notes/<int:note_id>/permanent-delete/", note_permanent_delete_view, name="note_permanent_delete"),
     path("trash/finance/<int:tx_id>/restore/", transaction_restore_view, name="transaction_restore"),
-    path(
-        "trash/finance/<int:tx_id>/permanent-delete/",
+    path("trash/finance/<int:tx_id>/permanent-delete/",
         transaction_permanent_delete_view,
         name="transaction_permanent_delete",
     ),
+    # Owner Only — Statistik & Daftar Pengguna
+    path("owner/users/", owner_users_view, name="owner_users"),
 ]

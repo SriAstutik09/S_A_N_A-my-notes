@@ -137,3 +137,61 @@ class GatewayUnitAndViewTests(TestCase):
         self.assertEqual(res.status_code, 200)
         self.assertContains(res, "Yakin hapus permanen? Data tidak bisa dikembalikan")
         self.assertContains(res, "Isi catatan buatan user tidak diterjemahkan")
+
+    @patch("gateway.views_auth.call_service")
+    @patch("gateway.views_notes.call_service")
+    def test_owner_users_menu_and_page_hidden_from_friends_and_visible_to_owner(
+        self, mock_notes_call, mock_auth_call
+    ):
+        mock_notes_call.return_value = ServiceResponse(
+            ok=True,
+            status_code=200,
+            data={"count": 0, "results": [], "page": 1, "total_pages": 1, "has_next": False, "has_previous": False},
+        )
+
+        # 1. Teman biasa login -> menu "Pengguna Aplikasi" TIDAK muncul, buka /owner/users/ -> 404
+        self._login_session(user_id=99, username="teman_biasa")
+        notes_friend = self.client.get("/notes/")
+        self.assertNotContains(notes_friend, "Pengguna Aplikasi")
+
+        mock_auth_call.return_value = ServiceResponse(ok=False, status_code=403, data={"detail": "Forbidden"})
+        forbidden_page = self.client.get("/owner/users/")
+        self.assertEqual(forbidden_page.status_code, 404)
+
+        # 2. Pemilik (NurAlami) login -> menu "Pengguna Aplikasi" muncul & halaman /owner/users/ tampil lengkap
+        self._login_session(user_id=1, username="NurAlami")
+        notes_owner = self.client.get("/notes/")
+        self.assertContains(notes_owner, "Pengguna Aplikasi")
+
+        mock_auth_call.return_value = ServiceResponse(
+            ok=True,
+            status_code=200,
+            data={
+                "summary": {"total_users": 3, "active_today": 2, "total_logins": 7},
+                "count": 2,
+                "results": [
+                    {
+                        "id": 1,
+                        "username": "NurAlami",
+                        "first_name": "SANA",
+                        "is_owner": True,
+                        "date_joined": "2026-12-31T13:30:00+07:00",
+                        "last_login": "2026-12-31T21:45:00+07:00",
+                        "login_count": 5,
+                    },
+                    {
+                        "id": 2,
+                        "username": "teman_dinda",
+                        "first_name": "Dinda",
+                        "is_owner": False,
+                        "date_joined": "2026-12-31T20:00:00+07:00",
+                        "last_login": "2026-12-31T20:10:00+07:00",
+                        "login_count": 2,
+                    },
+                ],
+            },
+        )
+        owner_page = self.client.get("/owner/users/")
+        self.assertEqual(owner_page.status_code, 200)
+        self.assertContains(owner_page, "@teman_dinda")
+        self.assertContains(owner_page, "Total Orang Mencoba")

@@ -43,6 +43,9 @@ msgstr "Belum ada lembar catatan yang ditemukan"
 msgid "Belum ada pengeluaran untuk ditampilkan di grafik kategori."
 msgstr "Belum ada pengeluaran untuk ditampilkan di grafik kategori."
 
+msgid "Belum ada pengguna yang cocok dengan pencarian."
+msgstr "Belum ada pengguna yang cocok dengan pencarian."
+
 msgid "Belum ada transaksi tercatat"
 msgstr "Belum ada transaksi tercatat"
 
@@ -73,6 +76,12 @@ msgstr "Buku Catatan Hidupmu"
 msgid "Buku Kas Pribadi"
 msgstr "Buku Kas Pribadi"
 
+msgid "Buku Tamu Pengguna"
+msgstr "Buku Tamu Pengguna"
+
+msgid "Cari"
+msgstr "Cari"
+
 msgid "Cari Judul / Isi"
 msgstr "Cari Judul / Isi"
 
@@ -81,6 +90,9 @@ msgstr "Cari Keterangan"
 
 msgid "Cari transaksi..."
 msgstr "Cari transaksi..."
+
+msgid "Cari username atau nama panggilan..."
+msgstr "Cari username atau nama panggilan..."
 
 msgid "Catat Transaksi"
 msgstr "Catat Transaksi"
@@ -126,6 +138,9 @@ msgstr "Daftar & Buka Buku Catatan"
 
 msgid "Daftar Akun Baru"
 msgstr "Daftar Akun Baru"
+
+msgid "Daftar Pengguna My Notes"
+msgstr "Daftar Pengguna My Notes"
 
 msgid "Daftar Sekarang"
 msgstr "Daftar Sekarang"
@@ -205,6 +220,16 @@ msgstr "Ganti Bahasa (ID / EN)"
 msgid "Halaman %(p)s dari %(total)s"
 msgstr "Halaman %(p)s dari %(total)s"
 
+msgid ""
+"Halaman ini hanya terlihat oleh Anda. Menampilkan username dan waktu login "
+"tanpa memperlihatkan password maupun isi catatan pribadi teman."
+msgstr ""
+"Halaman ini hanya terlihat oleh Anda. Menampilkan username dan waktu login "
+"tanpa memperlihatkan password maupun isi catatan pribadi teman."
+
+msgid "Halaman tidak ditemukan."
+msgstr "Halaman tidak ditemukan."
+
 msgid "Hapus"
 msgstr "Hapus"
 
@@ -250,6 +275,9 @@ msgstr "Judul dan isi catatan tidak boleh kosong."
 msgid "Judul dan isi catatan wajib diisi."
 msgstr "Judul dan isi catatan wajib diisi."
 
+msgid "Jumlah Login"
+msgstr "Jumlah Login"
+
 msgid "Kata kunci catatan..."
 msgstr "Kata kunci catatan..."
 
@@ -282,6 +310,9 @@ msgstr "Ketik ulang password"
 
 msgid "Keuangan"
 msgstr "Keuangan"
+
+msgid "Khusus Pemilik"
+msgstr "Khusus Pemilik"
 
 msgid "Komposisi Kategori"
 msgstr "Komposisi Kategori"
@@ -319,6 +350,9 @@ msgstr "Lembar Catatan Baru"
 
 msgid "Lembar Harian"
 msgstr "Lembar Harian"
+
+msgid "Login Hari Ini (WIB)"
+msgstr "Login Hari Ini (WIB)"
 
 msgid "Makanan"
 msgstr "Makanan"
@@ -378,6 +412,9 @@ msgstr "Nominal (Rp)"
 msgid "Nominal transaksi wajib diisi dan harus lebih besar dari Rp0."
 msgstr "Nominal transaksi wajib diisi dan harus lebih besar dari Rp0."
 
+msgid "Panel Khusus Pemilik Aplikasi"
+msgstr "Panel Khusus Pemilik Aplikasi"
+
 msgid "Password"
 msgstr "Password"
 
@@ -389,6 +426,9 @@ msgstr "Pemasukan"
 
 msgid "Pemasukan vs Pengeluaran Bulanan"
 msgstr "Pemasukan vs Pengeluaran Bulanan"
+
+msgid "Pemilik"
+msgstr "Pemilik"
 
 msgid "Pemilik Buku"
 msgstr "Pemilik Buku"
@@ -402,11 +442,20 @@ msgstr "Pendaftaran gagal. Periksa kembali data Anda."
 msgid "Pengeluaran"
 msgstr "Pengeluaran"
 
+msgid "Pengguna"
+msgstr "Pengguna"
+
+msgid "Pengguna Aplikasi"
+msgstr "Pengguna Aplikasi"
+
 msgid "Perbandingan 6 bulan terakhir (WIB)"
 msgstr "Perbandingan 6 bulan terakhir (WIB)"
 
 msgid "Perbarui Lembar Catatan"
 msgstr "Perbarui Lembar Catatan"
+
+msgid "Pertama Daftar (WIB)"
+msgstr "Pertama Daftar (WIB)"
 
 msgid "Pindahkan ke Sampah"
 msgstr "Pindahkan ke Sampah"
@@ -504,6 +553,9 @@ msgstr "Tagihan"
 msgid "Tempat Sampah"
 msgstr "Tempat Sampah"
 
+msgid "Terakhir Login (WIB)"
+msgstr "Terakhir Login (WIB)"
+
 msgid "Terang"
 msgstr "Terang"
 
@@ -522,6 +574,12 @@ msgstr "Tidak ada catatan yang dihapus saat ini."
 
 msgid "Tidak ada transaksi yang dihapus saat ini."
 msgstr "Tidak ada transaksi yang dihapus saat ini."
+
+msgid "Total Aktivitas Login"
+msgstr "Total Aktivitas Login"
+
+msgid "Total Orang Mencoba"
+msgstr "Total Orang Mencoba"
 
 msgid "Total Pemasukan"
 msgstr "Total Pemasukan"
@@ -594,6 +652,15 @@ msgstr "Ya, Hapus Permanen"
 
 msgid "Yakin hapus permanen? Data tidak bisa dikembalikan"
 msgstr "Yakin hapus permanen? Data tidak bisa dikembalikan"
+
+msgid "akun"
+msgstr "akun"
+
+msgid "kali"
+msgstr "kali"
+
+msgid "orang"
+msgstr "orang"
 
 msgid "%(total)s catatan tersimpan di bukumu"
 msgid_plural "%(total)s catatan tersimpan di bukumu"

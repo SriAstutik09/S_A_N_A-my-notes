@@ -102,6 +102,19 @@
               <i data-lucide="trash-2" class="w-5 h-5 text-red-500 dark:text-red-400 shrink-0"></i>
               <span>{% trans "Sampah" %}</span>
             </a>
+
+            {% if current_user.is_owner %}
+            <div class="pt-2 mt-2 border-t border-pink-200/60 dark:border-purple-400/20">
+              <p class="px-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-pink-600 dark:text-pink-300 opacity-80">
+                {% trans "Khusus Pemilik" %}
+              </p>
+              <a href="{% url 'owner_users' %}"
+                 class="nav-page-link bookmark-tab {% if page_section == 'owner_users' %}bookmark-tab-active{% else %}hover:bg-pink-50/80 dark:hover:bg-white/5 opacity-85{% endif %}">
+                <i data-lucide="users" class="w-5 h-5 text-amber-500 dark:text-amber-400 shrink-0"></i>
+                <span>{% trans "Pengguna Aplikasi" %}</span>
+              </a>
+            </div>
+            {% endif %}
           </nav>
         </div>
 
@@ -198,7 +211,7 @@
     {# Mobile Bottom Navigation (Ramah Jempol mulai 360px) #}
     <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-md bg-[#FFFFFF]/95 dark:bg-[#221A2D]/95 border-t border-pink-200 dark:border-purple-400/25 px-2 py-1.5 shadow-[0_-6px_20px_rgba(236,72,153,0.12)]"
          aria-label="{% trans 'Navigasi Bawah' %}">
-      <div class="grid grid-cols-3 gap-1 max-w-md mx-auto">
+      <div class="grid {% if current_user.is_owner %}grid-cols-4{% else %}grid-cols-3{% endif %} gap-1 max-w-md mx-auto">
         <a href="{% url 'notes_list' %}"
            class="nav-page-link flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-[11px] font-semibold transition-colors
            {% if page_section == 'notes' %}bg-pink-100/90 text-pink-700 dark:bg-pink-500/20 dark:text-pink-300{% else %}opacity-75{% endif %}">
@@ -219,6 +232,15 @@
           <i data-lucide="trash-2" class="w-5 h-5 mb-0.5"></i>
           <span class="truncate">{% trans "Sampah" %}</span>
         </a>
+
+        {% if current_user.is_owner %}
+        <a href="{% url 'owner_users' %}"
+           class="nav-page-link flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-[11px] font-semibold transition-colors
+           {% if page_section == 'owner_users' %}bg-amber-100/90 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300{% else %}opacity-75{% endif %}">
+          <i data-lucide="users" class="w-5 h-5 mb-0.5"></i>
+          <span class="truncate">{% trans "Pengguna" %}</span>
+        </a>
+        {% endif %}
       </div>
     </nav>
   </div>

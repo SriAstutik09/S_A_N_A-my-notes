@@ -43,6 +43,9 @@ msgstr "No note sheets found yet"
 msgid "Belum ada pengeluaran untuk ditampilkan di grafik kategori."
 msgstr "No expenses recorded yet for the category chart."
 
+msgid "Belum ada pengguna yang cocok dengan pencarian."
+msgstr "No users match your search."
+
 msgid "Belum ada transaksi tercatat"
 msgstr "No transactions recorded yet"
 
@@ -73,6 +76,12 @@ msgstr "Your Living Notebook"
 msgid "Buku Kas Pribadi"
 msgstr "Personal Cashbook"
 
+msgid "Buku Tamu Pengguna"
+msgstr "Users Guestbook"
+
+msgid "Cari"
+msgstr "Search"
+
 msgid "Cari Judul / Isi"
 msgstr "Search Title / Content"
 
@@ -81,6 +90,9 @@ msgstr "Search Description"
 
 msgid "Cari transaksi..."
 msgstr "Search transactions..."
+
+msgid "Cari username atau nama panggilan..."
+msgstr "Search username or display name..."
 
 msgid "Catat Transaksi"
 msgstr "Record Transaction"
@@ -126,6 +138,9 @@ msgstr "Sign Up & Open Notebook"
 
 msgid "Daftar Akun Baru"
 msgstr "Create New Account"
+
+msgid "Daftar Pengguna My Notes"
+msgstr "My Notes Registered Users"
 
 msgid "Daftar Sekarang"
 msgstr "Create One Now"
@@ -205,6 +220,16 @@ msgstr "Switch Language (ID / EN)"
 msgid "Halaman %(p)s dari %(total)s"
 msgstr "Page %(p)s of %(total)s"
 
+msgid ""
+"Halaman ini hanya terlihat oleh Anda. Menampilkan username dan waktu login "
+"tanpa memperlihatkan password maupun isi catatan pribadi teman."
+msgstr ""
+"This page is visible only to you. Shows usernames and login times without "
+"exposing passwords or friends' private notes."
+
+msgid "Halaman tidak ditemukan."
+msgstr "Page not found."
+
 msgid "Hapus"
 msgstr "Delete"
 
@@ -250,6 +275,9 @@ msgstr "Note title and content cannot be empty."
 msgid "Judul dan isi catatan wajib diisi."
 msgstr "Note title and content are required."
 
+msgid "Jumlah Login"
+msgstr "Login Count"
+
 msgid "Kata kunci catatan..."
 msgstr "Search keywords..."
 
@@ -282,6 +310,9 @@ msgstr "Retype your password"
 
 msgid "Keuangan"
 msgstr "Finance"
+
+msgid "Khusus Pemilik"
+msgstr "Owner Only"
 
 msgid "Komposisi Kategori"
 msgstr "Category Composition"
@@ -317,6 +348,9 @@ msgstr "New Note Sheet"
 
 msgid "Lembar Harian"
 msgstr "Daily Sheets"
+
+msgid "Login Hari Ini (WIB)"
+msgstr "Logged In Today (WIB)"
 
 msgid "Makanan"
 msgstr "Food"
@@ -375,6 +409,9 @@ msgstr "Amount (Rp)"
 msgid "Nominal transaksi wajib diisi dan harus lebih besar dari Rp0."
 msgstr "Transaction amount is required and must be greater than Rp0."
 
+msgid "Panel Khusus Pemilik Aplikasi"
+msgstr "App Owner Exclusive Panel"
+
 msgid "Password"
 msgstr "Password"
 
@@ -386,6 +423,9 @@ msgstr "Income"
 
 msgid "Pemasukan vs Pengeluaran Bulanan"
 msgstr "Monthly Income vs Expense"
+
+msgid "Pemilik"
+msgstr "Owner"
 
 msgid "Pemilik Buku"
 msgstr "Notebook Owner"
@@ -399,11 +439,20 @@ msgstr "Registration failed. Please check your inputs."
 msgid "Pengeluaran"
 msgstr "Expense"
 
+msgid "Pengguna"
+msgstr "Users"
+
+msgid "Pengguna Aplikasi"
+msgstr "App Users"
+
 msgid "Perbandingan 6 bulan terakhir (WIB)"
 msgstr "Last 6 months comparison (WIB)"
 
 msgid "Perbarui Lembar Catatan"
 msgstr "Update Note Sheet"
+
+msgid "Pertama Daftar (WIB)"
+msgstr "First Joined (WIB)"
 
 msgid "Pindahkan ke Sampah"
 msgstr "Move to Trash"
@@ -499,6 +548,9 @@ msgstr "Bills"
 msgid "Tempat Sampah"
 msgstr "Trash Bin"
 
+msgid "Terakhir Login (WIB)"
+msgstr "Last Login (WIB)"
+
 msgid "Terang"
 msgstr "Light"
 
@@ -517,6 +569,12 @@ msgstr "There are no deleted notes right now."
 
 msgid "Tidak ada transaksi yang dihapus saat ini."
 msgstr "There are no deleted transactions right now."
+
+msgid "Total Aktivitas Login"
+msgstr "Total Login Sessions"
+
+msgid "Total Orang Mencoba"
+msgstr "Total People Joined"
 
 msgid "Total Pemasukan"
 msgstr "Total Income"
@@ -591,6 +649,15 @@ msgid "Yakin hapus permanen? Data tidak bisa dikembalikan"
 msgstr ""
 "Are you sure you want to permanently delete this? This data cannot be "
 "recovered"
+
+msgid "akun"
+msgstr "accounts"
+
+msgid "kali"
+msgstr "times"
+
+msgid "orang"
+msgstr "people"
 
 msgid "%(total)s catatan tersimpan di bukumu"
 msgid_plural "%(total)s catatan tersimpan di bukumu"

@@ -117,3 +117,54 @@ class AuthServiceTests(TestCase):
             **self._headers(svc_token),
         )
         self.assertEqual(blocked.status_code, 429)
+
+    def test_owner_users_endpoint_only_accessible_by_owner_and_hides_passwords(self):
+        svc_token = make_jwt(aud="auth_service")
+        # Owner (username NurAlami sesuai OWNER_USERNAMES)
+        r_owner = self.client.post(
+            "/api/auth/register/",
+            {
+                "username": "NurAlami",
+                "first_name": "Sri Astutik Nur Alami",
+                "password": "BukuCatatan2026!",
+                "password_confirm": "BukuCatatan2026!",
+            },
+            format="json",
+            **self._headers(svc_token),
+        )
+        self.assertEqual(r_owner.status_code, 201)
+        self.assertTrue(r_owner.json()["is_owner"])
+        owner_id = r_owner.json()["id"]
+
+        # Teman biasa
+        r_friend = self.client.post(
+            "/api/auth/register/",
+            {
+                "username": "teman_dinda",
+                "first_name": "Dinda",
+                "password": "BukuCatatan2026!",
+                "password_confirm": "BukuCatatan2026!",
+            },
+            format="json",
+            **self._headers(svc_token),
+        )
+        self.assertEqual(r_friend.status_code, 201)
+        self.assertFalse(r_friend.json()["is_owner"])
+        friend_id = r_friend.json()["id"]
+
+        # Teman biasa TIDAK BISA mengakses daftar user (403)
+        friend_jwt = make_jwt(aud="auth_service", user_id=friend_id)
+        res_forbidden = self.client.get("/api/auth/owner/users/", **self._headers(friend_jwt))
+        self.assertEqual(res_forbidden.status_code, 403)
+
+        # Owner BISA melihat jumlah pemakai & daftar username tanpa ada field password
+        owner_jwt = make_jwt(aud="auth_service", user_id=owner_id)
+        res_ok = self.client.get("/api/auth/owner/users/", **self._headers(owner_jwt))
+        self.assertEqual(res_ok.status_code, 200)
+        payload = res_ok.json()
+        self.assertEqual(payload["summary"]["total_users"], 2)
+        usernames = [item["username"] for item in payload["results"]]
+        self.assertIn("NurAlami", usernames)
+        self.assertIn("teman_dinda", usernames)
+        for item in payload["results"]:
+            self.assertNotIn("password", item)

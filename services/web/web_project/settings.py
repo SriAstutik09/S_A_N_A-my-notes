@@ -155,3 +155,9 @@ AUTH_SERVICE_URL = os.environ.get("AUTH_SERVICE_URL", "http://127.0.0.1:8001").r
 NOTES_SERVICE_URL = os.environ.get("NOTES_SERVICE_URL", "http://127.0.0.1:8002").rstrip("/")
 FINANCE_SERVICE_URL = os.environ.get("FINANCE_SERVICE_URL", "http://127.0.0.1:8003").rstrip("/")
 INTERNAL_API_TIMEOUT = float(os.environ.get("INTERNAL_API_TIMEOUT", "5"))
+
+OWNER_USERNAMES = {
+    u.strip().lower()
+    for u in os.environ.get("OWNER_USERNAMES", "nuralami,sriastutik09,s_a_n_a").split(",")
+    if u.strip()
+}
