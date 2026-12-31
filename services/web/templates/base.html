@@ -1,0 +1,274 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ current_lang }}" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
+  <title>{% block title %}My Notes{% endblock %} — {% trans "Buku Catatan & Keuangan" %}</title>
+
+  {# Anti-flicker inisialisasi tema sebelum body di-render #}
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mynotes_theme");
+        if (!saved) {
+          var m = document.cookie.match(/(?:^|;\s*)mynotes_theme=([^;]+)/);
+          if (m) saved = decodeURIComponent(m[1]);
+        }
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var useDark = saved === "dark" || ((!saved || saved === "system") && prefersDark);
+        if (useDark) {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/app.css' %}" />
+</head>
+<body class="min-h-screen flex flex-col selection:bg-pink-200 selection:text-pink-950 dark:selection:bg-pink-500/30 dark:selection:text-pink-100">
+
+  {# Toast / Django Messages #}
+  {% if messages %}
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] pointer-events-none">
+    {% for message in messages %}
+    <div class="toast-item pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-2xl border shadow-lg backdrop-blur-md transition-all duration-300
+      {% if 'error' in message.tags %}
+        bg-red-50/95 border-red-300 text-red-900 dark:bg-[#321B29]/95 dark:border-red-400/50 dark:text-red-100
+      {% elif 'success' in message.tags %}
+        bg-pink-50/95 border-pink-300 text-pink-950 dark:bg-[#2B1E38]/95 dark:border-pink-400/50 dark:text-pink-100
+      {% else %}
+        bg-purple-50/95 border-purple-300 text-purple-950 dark:bg-[#261C35]/95 dark:border-purple-400/50 dark:text-purple-100
+      {% endif %}"
+      role="status">
+      <i data-lucide="{% if 'error' in message.tags %}alert-circle{% elif 'success' in message.tags %}sparkles{% else %}info{% endif %}" class="w-5 h-5 shrink-0 mt-0.5 text-pink-500 dark:text-pink-400"></i>
+      <p class="text-sm font-medium flex-1 leading-snug">{{ message }}</p>
+      <button type="button" onclick="this.closest('.toast-item').remove()" class="text-xs opacity-60 hover:opacity-100 p-1" aria-label="{% trans 'Tutup' %}">✕</button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if is_logged_in and page_section != "auth" %}
+  <div class="flex-1 flex flex-col lg:flex-row max-w-[1440px] w-full mx-auto">
+
+    {# Desktop Sidebar Kiri — Pembatas Buku (Bookmark Navigation) #}
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 shrink-0 p-5 sticky top-0 h-screen">
+      <div class="folio-card folio-card-compact flex-1 flex flex-col p-5 pl-7 justify-between">
+        <div>
+          <div class="washi-tape washi-tape-left"></div>
+          <a href="{% url 'notes_list' %}" class="nav-page-link flex items-center gap-3 mb-6 mt-1 group">
+            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-purple-500 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+              <i data-lucide="book-heart" class="w-5 h-5"></i>
+            </span>
+            <div>
+              <span class="font-handwriting text-3xl font-bold leading-none bg-gradient-to-r from-pink-600 to-purple-600 dark:from-pink-400 dark:to-purple-300 bg-clip-text text-transparent block">
+                My Notes
+              </span>
+              <span class="text-[11px] uppercase tracking-wider opacity-70">{% trans "Buku Catatan Hidup" %}</span>
+            </div>
+          </a>
+
+          {# Profil singkat pemilik buku #}
+          <div class="mb-6 p-3 rounded-xl bg-pink-50/80 dark:bg-white/5 border border-pink-200/70 dark:border-purple-400/20">
+            <p class="text-[11px] uppercase tracking-wider opacity-65">{% trans "Pemilik Buku" %}</p>
+            <p class="font-semibold text-sm truncate">
+              {% if current_user.first_name %}{{ current_user.first_name }}{% else %}{{ current_user.username }}{% endif %}
+            </p>
+            <p class="text-xs opacity-70 truncate">@{{ current_user.username }}</p>
+          </div>
+
+          {# Tab Pembatas Buku #}
+          <nav class="space-y-2.5" aria-label="{% trans 'Menu Utama' %}">
+            <a href="{% url 'notes_list' %}"
+               class="nav-page-link bookmark-tab {% if page_section == 'notes' %}bookmark-tab-active{% else %}hover:bg-pink-50/80 dark:hover:bg-white/5 opacity-85{% endif %}">
+              <i data-lucide="notebook-pen" class="w-5 h-5 text-pink-500 dark:text-pink-400 shrink-0"></i>
+              <span>{% trans "Catatan Harian" %}</span>
+            </a>
+
+            <a href="{% url 'finance_dashboard' %}"
+               class="nav-page-link bookmark-tab {% if page_section == 'finance' %}bookmark-tab-active{% else %}hover:bg-pink-50/80 dark:hover:bg-white/5 opacity-85{% endif %}">
+              <i data-lucide="wallet-cards" class="w-5 h-5 text-purple-500 dark:text-purple-400 shrink-0"></i>
+              <span>{% trans "Keuangan" %}</span>
+            </a>
+
+            <a href="{% url 'trash' %}"
+               class="nav-page-link bookmark-tab {% if page_section == 'trash' %}bookmark-tab-active{% else %}hover:bg-pink-50/80 dark:hover:bg-white/5 opacity-85{% endif %}">
+              <i data-lucide="trash-2" class="w-5 h-5 text-red-500 dark:text-red-400 shrink-0"></i>
+              <span>{% trans "Sampah" %}</span>
+            </a>
+          </nav>
+        </div>
+
+        {# Pengaturan Tema, Bahasa ID/EN, dan Logout via POST #}
+        <div class="space-y-3 pt-4 border-t border-pink-200/70 dark:border-purple-400/20">
+          <div class="flex items-center justify-between gap-2">
+            {# Toggle Tema Terang / Gelap #}
+            <button type="button"
+                    data-theme-toggle
+                    class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border border-pink-200 dark:border-purple-400/30 bg-pink-50/70 dark:bg-white/5 hover:bg-pink-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                    title="{% trans 'Ubah mode terang atau gelap' %}">
+              <i data-lucide="sun" class="w-4 h-4 hidden dark:inline text-amber-300"></i>
+              <i data-lucide="moon-star" class="w-4 h-4 inline dark:hidden text-purple-600"></i>
+              <span class="dark:hidden">{% trans "Malam" %}</span>
+              <span class="hidden dark:inline">{% trans "Terang" %}</span>
+            </button>
+
+            {# Toggle Bahasa ID / EN #}
+            <form method="post" action="{% url 'set_language' %}" class="inline-flex">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+              <input type="hidden" name="language" value="{% if current_lang == 'id' %}en{% else %}id{% endif %}" />
+              <button type="submit"
+                      class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-purple-200 dark:border-purple-400/30 bg-purple-50/70 dark:bg-white/5 hover:bg-purple-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                      title="{% trans 'Ganti Bahasa (ID / EN)' %}">
+                <i data-lucide="languages" class="w-3.5 h-3.5 text-purple-600 dark:text-purple-300"></i>
+                <span class="{% if current_lang == 'id' %}text-pink-600 dark:text-pink-400 underline{% else %}opacity-60{% endif %}">ID</span>
+                <span class="opacity-40">/</span>
+                <span class="{% if current_lang == 'en' %}text-pink-600 dark:text-pink-400 underline{% else %}opacity-60{% endif %}">EN</span>
+              </button>
+            </form>
+          </div>
+
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-red-600 dark:text-red-300 bg-red-50/80 dark:bg-red-500/10 border border-red-200/80 dark:border-red-400/25 hover:bg-red-100 dark:hover:bg-red-500/20 transition-colors cursor-pointer">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              <span>{% trans "Keluar Buku Catatan" %}</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </aside>
+
+    {# Header Mobile (< 1024px) — Rapi mulai lebar 360px #}
+    <header class="lg:hidden sticky top-0 z-30 backdrop-blur-md bg-[#FFFCFD]/90 dark:bg-[#17121F]/90 border-b border-pink-200/80 dark:border-purple-400/20 px-3.5 py-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <a href="{% url 'notes_list' %}" class="nav-page-link flex items-center gap-2 min-w-0">
+          <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-pink-500 to-purple-500 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="book-heart" class="w-4 h-4"></i>
+          </span>
+          <span class="font-handwriting text-2xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 dark:from-pink-400 dark:to-purple-300 bg-clip-text text-transparent truncate">
+            My Notes
+          </span>
+        </a>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button"
+                  data-theme-toggle
+                  class="p-2 rounded-lg border border-pink-200 dark:border-purple-400/30 bg-pink-50/80 dark:bg-white/5"
+                  aria-label="{% trans 'Ubah Tema' %}">
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:inline text-amber-300"></i>
+            <i data-lucide="moon-star" class="w-4 h-4 inline dark:hidden text-purple-600"></i>
+          </button>
+
+          <form method="post" action="{% url 'set_language' %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+            <input type="hidden" name="language" value="{% if current_lang == 'id' %}en{% else %}id{% endif %}" />
+            <button type="submit"
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-purple-200 dark:border-purple-400/30 bg-purple-50/80 dark:bg-white/5">
+              {{ current_lang|upper }}
+            </button>
+          </form>
+
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit"
+                    class="p-2 rounded-lg text-red-600 dark:text-red-300 border border-red-200 dark:border-red-400/30 bg-red-50/80 dark:bg-red-500/10"
+                    aria-label="{% trans 'Keluar' %}">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    {# Konten Utama Halaman #}
+    <main id="notebook-page-main" class="flex-1 min-w-0 px-3.5 sm:px-6 lg:px-8 pt-4 pb-24 lg:py-6 page-flip-enter">
+      {% block content %}{% endblock %}
+    </main>
+
+    {# Mobile Bottom Navigation (Ramah Jempol mulai 360px) #}
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-md bg-[#FFFFFF]/95 dark:bg-[#221A2D]/95 border-t border-pink-200 dark:border-purple-400/25 px-2 py-1.5 shadow-[0_-6px_20px_rgba(236,72,153,0.12)]"
+         aria-label="{% trans 'Navigasi Bawah' %}">
+      <div class="grid grid-cols-3 gap-1 max-w-md mx-auto">
+        <a href="{% url 'notes_list' %}"
+           class="nav-page-link flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-[11px] font-semibold transition-colors
+           {% if page_section == 'notes' %}bg-pink-100/90 text-pink-700 dark:bg-pink-500/20 dark:text-pink-300{% else %}opacity-75{% endif %}">
+          <i data-lucide="notebook-pen" class="w-5 h-5 mb-0.5"></i>
+          <span class="truncate">{% trans "Catatan" %}</span>
+        </a>
+
+        <a href="{% url 'finance_dashboard' %}"
+           class="nav-page-link flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-[11px] font-semibold transition-colors
+           {% if page_section == 'finance' %}bg-purple-100/90 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300{% else %}opacity-75{% endif %}">
+          <i data-lucide="wallet-cards" class="w-5 h-5 mb-0.5"></i>
+          <span class="truncate">{% trans "Keuangan" %}</span>
+        </a>
+
+        <a href="{% url 'trash' %}"
+           class="nav-page-link flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-[11px] font-semibold transition-colors
+           {% if page_section == 'trash' %}bg-red-100/90 text-red-700 dark:bg-red-500/20 dark:text-red-300{% else %}opacity-75{% endif %}">
+          <i data-lucide="trash-2" class="w-5 h-5 mb-0.5"></i>
+          <span class="truncate">{% trans "Sampah" %}</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+  {% else %}
+  {# Layout Halaman Auth (Login & Register) lengkap dengan Toggle Tema & ID/EN #}
+  <div class="flex-1 flex flex-col min-h-screen">
+    <header class="w-full max-w-6xl mx-auto px-4 pt-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-500 to-purple-500 text-white flex items-center justify-center shadow">
+          <i data-lucide="book-heart" class="w-5 h-5"></i>
+        </span>
+        <span class="font-handwriting text-3xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 dark:from-pink-400 dark:to-purple-300 bg-clip-text text-transparent">
+          My Notes
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button"
+                data-theme-toggle
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-pink-200 dark:border-purple-400/30 bg-white/80 dark:bg-[#221A2D]/80 shadow-sm cursor-pointer">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:inline text-amber-300"></i>
+          <i data-lucide="moon-star" class="w-4 h-4 inline dark:hidden text-purple-600"></i>
+          <span class="dark:hidden">{% trans "Mode Malam" %}</span>
+          <span class="hidden dark:inline">{% trans "Mode Terang" %}</span>
+        </button>
+
+        <form method="post" action="{% url 'set_language' %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+          <input type="hidden" name="language" value="{% if current_lang == 'id' %}en{% else %}id{% endif %}" />
+          <button type="submit"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-purple-200 dark:border-purple-400/30 bg-white/80 dark:bg-[#221A2D]/80 shadow-sm cursor-pointer">
+            <i data-lucide="languages" class="w-3.5 h-3.5 text-purple-500"></i>
+            <span class="{% if current_lang == 'id' %}text-pink-600 dark:text-pink-400 underline{% else %}opacity-60{% endif %}">ID</span>
+            <span class="opacity-40">/</span>
+            <span class="{% if current_lang == 'en' %}text-pink-600 dark:text-pink-400 underline{% else %}opacity-60{% endif %}">EN</span>
+          </button>
+        </form>
+      </div>
+    </header>
+
+    <main id="notebook-page-main" class="flex-1 flex items-center justify-center px-4 py-6 page-flip-enter">
+      {% block auth_content %}{% endblock %}
+    </main>
+  </div>
+  {% endif %}
+
+  <script src="{% static 'js/vendor/lucide.min.js' %}"></script>
+  <script src="{% static 'js/app_ui.js' %}"></script>
+  <script src="{% static 'js/scenes_3d.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

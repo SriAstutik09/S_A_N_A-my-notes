@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Masuk" %}{% endblock %}
+
+{% block auth_content %}
+<div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+
+  {# Panel Kiri: Panggung Buku Catatan 3D #}
+  <div class="lg:col-span-6 flex flex-col items-center text-center px-2">
+    <div class="relative w-full max-w-sm h-56 sm:h-64 rounded-3xl border border-pink-200/80 dark:border-purple-400/25 bg-gradient-to-br from-pink-100/70 via-white/60 to-purple-100/70 dark:from-[#261B34]/90 dark:via-[#221A2D]/85 dark:to-[#311F44]/90 shadow-lg overflow-hidden flex items-center justify-center"
+         data-scene-3d="notebook"
+         data-lazy-3d="{% static 'js/vendor/three.module.js' %}">
+      <div class="scene-3d-fallback pointer-events-none">
+        {% include "partials/_svg_fallbacks.html" with scene_type="notebook" %}
+      </div>
+    </div>
+
+    <h1 class="font-handwriting text-4xl sm:text-5xl font-bold mt-4 bg-gradient-to-r from-pink-600 to-purple-600 dark:from-pink-400 dark:to-purple-300 bg-clip-text text-transparent">
+      {% trans "Buku Catatan Hidupmu" %}
+    </h1>
+    <p class="text-sm opacity-80 max-w-md mt-1.5 leading-relaxed">
+      {% trans "Ruang pribadi yang hangat untuk menulis cerita harian dan merapikan catatan keuanganmu setiap hari." %}
+    </p>
+  </div>
+
+  {# Panel Kanan: Lembar Folio Login #}
+  <div class="lg:col-span-6">
+    <div class="folio-card folded-corner p-6 sm:p-8 pl-12 sm:pl-14">
+      <div class="washi-tape"></div>
+      <div class="binder-holes" aria-hidden="true">
+        <span class="binder-hole"></span>
+        <span class="binder-hole"></span>
+        <span class="binder-hole"></span>
+        <span class="binder-hole"></span>
+      </div>
+
+      <div class="mb-6">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-pink-100 text-pink-700 dark:bg-pink-500/20 dark:text-pink-300">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          {% trans "Selamat Datang" %}
+        </span>
+        <h2 class="font-handwriting text-3xl sm:text-4xl font-bold mt-2">{% trans "Masuk ke My Notes" %}</h2>
+        <p class="text-xs sm:text-sm opacity-75 mt-1">{% trans "Buka kembali lembar catatan dan buku kas pribadimu." %}</p>
+      </div>
+
+      <form method="post" action="{% url 'login' %}" class="space-y-4">
+        {% csrf_token %}
+        {% if next_url %}
+        <input type="hidden" name="next" value="{{ next_url }}" />
+        {% endif %}
+
+        <div>
+          <label for="id_username" class="block text-xs font-semibold uppercase tracking-wide mb-1.5 opacity-85">
+            {% trans "Username atau Email" %}
+          </label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-pink-500 pointer-events-none"></i>
+            <input id="id_username"
+                   name="username"
+                   type="text"
+                   required
+                   autocomplete="username"
+                   value="{{ form_data.username }}"
+                   placeholder="{% trans 'Contoh: nabila' %}"
+                   class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-pink-200 dark:border-purple-400/30 bg-pink-50/40 dark:bg-[#17121F]/70 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+        </div>
+
+        <div>
+          <label for="id_password" class="block text-xs font-semibold uppercase tracking-wide mb-1.5 opacity-85">
+            {% trans "Password" %}
+          </label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-500 pointer-events-none"></i>
+            <input id="id_password"
+                   name="password"
+                   type="password"
+                   required
+                   autocomplete="current-password"
+                   placeholder="••••••••"
+                   class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-pink-200 dark:border-purple-400/30 bg-pink-50/40 dark:bg-[#17121F]/70 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+        </div>
+
+        <button type="submit"
+                class="w-full py-3 px-5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i>
+          <span>{% trans "Buka Buku Catatan" %}</span>
+        </button>
+      </form>
+
+      <p class="text-xs sm:text-sm text-center mt-6 pt-4 border-t border-pink-200/70 dark:border-purple-400/20">
+        {% trans "Belum punya buku catatan?" %}
+        <a href="{% url 'register' %}" class="font-bold text-pink-600 dark:text-pink-400 hover:underline ml-1">
+          {% trans "Daftar Sekarang" %}
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

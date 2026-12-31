@@ -1,0 +1,18 @@
+{
+  "name": "my-notes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My Notes — Tailwind CSS CLI & 3D Asset Builder",
+  "scripts": {
+    "build:css": "tailwindcss -i ./services/web/static_src/input.css -o ./services/web/static/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./services/web/static_src/input.css -o ./services/web/static/css/app.css --watch"
+  },
+  "dependencies": {
+    "lucide": "^1.17.0",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

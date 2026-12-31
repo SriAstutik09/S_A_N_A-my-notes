@@ -1,0 +1,27 @@
+# Blueprint 1-Klik Deploy Gratis ke Render.com (Tanpa Kartu Kredit)
+services:
+  - type: web
+    name: my-notes
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health/
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: COOKIE_SECURE
+        value: "True"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com,localhost,127.0.0.1"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://*.onrender.com"
+      - key: WEB_SECRET_KEY
+        generateValue: true
+      - key: AUTH_SECRET_KEY
+        generateValue: true
+      - key: NOTES_SECRET_KEY
+        generateValue: true
+      - key: FINANCE_SECRET_KEY
+        generateValue: true
+      - key: INTERNAL_JWT_SECRET
+        generateValue: true

@@ -1,0 +1,34 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Local SQLite Databases & Backups
+*.sqlite3
+*.sqlite3-journal
+backups/
+data/
+
+# Staticfiles collected at deploy/runtime (keep built static/css/app.css in repo!)
+services/*/staticfiles/
+
+# Node / Tailwind build tooling
+node_modules/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

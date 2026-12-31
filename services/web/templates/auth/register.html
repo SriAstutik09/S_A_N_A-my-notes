@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Daftar Akun Baru" %}{% endblock %}
+
+{% block auth_content %}
+<div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+
+  {# Panel Kiri: Panggung Buku Catatan 3D #}
+  <div class="lg:col-span-5 flex flex-col items-center text-center px-2">
+    <div class="relative w-full max-w-sm h-52 sm:h-60 rounded-3xl border border-pink-200/80 dark:border-purple-400/25 bg-gradient-to-br from-purple-100/70 via-white/60 to-pink-100/70 dark:from-[#261B34]/90 dark:via-[#221A2D]/85 dark:to-[#311F44]/90 shadow-lg overflow-hidden flex items-center justify-center"
+         data-scene-3d="notebook"
+         data-lazy-3d="{% static 'js/vendor/three.module.js' %}">
+      <div class="scene-3d-fallback pointer-events-none">
+        {% include "partials/_svg_fallbacks.html" with scene_type="notebook" %}
+      </div>
+    </div>
+
+    <h1 class="font-handwriting text-4xl font-bold mt-4 bg-gradient-to-r from-pink-600 to-purple-600 dark:from-pink-400 dark:to-purple-300 bg-clip-text text-transparent">
+      {% trans "Mulai Lembar Pertama" %}
+    </h1>
+    <p class="text-xs sm:text-sm opacity-80 max-w-sm mt-1 leading-relaxed">
+      {% trans "Setiap akun memiliki buku catatan dan catatan keuangan yang terisolasi dan aman." %}
+    </p>
+  </div>
+
+  {# Panel Kanan: Form Pendaftaran Lembar Folio #}
+  <div class="lg:col-span-7">
+    <div class="folio-card folded-corner p-6 sm:p-8 pl-12 sm:pl-14">
+      <div class="washi-tape"></div>
+      <div class="binder-holes" aria-hidden="true">
+        <span class="binder-hole"></span>
+        <span class="binder-hole"></span>
+        <span class="binder-hole"></span>
+        <span class="binder-hole"></span>
+        <span class="binder-hole"></span>
+      </div>
+
+      <div class="mb-5">
+        <h2 class="font-handwriting text-3xl sm:text-4xl font-bold">{% trans "Buat Buku Catatan Baru" %}</h2>
+        <p class="text-xs sm:text-sm opacity-75 mt-1">{% trans "Isi data singkat di bawah ini untuk membuat akun." %}</p>
+      </div>
+
+      <form method="post" action="{% url 'register' %}" class="space-y-3.5">
+        {% csrf_token %}
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="reg_username" class="block text-xs font-semibold uppercase tracking-wide mb-1 opacity-85">
+              {% trans "Username" %} *
+            </label>
+            <input id="reg_username"
+                   name="username"
+                   type="text"
+                   required
+                   maxlength="30"
+                   autocomplete="username"
+                   value="{{ form_data.username }}"
+                   placeholder="nabila_putri"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 dark:border-purple-400/30 bg-pink-50/40 dark:bg-[#17121F]/70 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+            {% if field_errors.username %}
+              <p class="text-xs text-red-600 dark:text-red-400 mt-1">{{ field_errors.username.0 }}</p>
+            {% endif %}
+          </div>
+
+          <div>
+            <label for="reg_first_name" class="block text-xs font-semibold uppercase tracking-wide mb-1 opacity-85">
+              {% trans "Nama Panggilan" %}
+            </label>
+            <input id="reg_first_name"
+                   name="first_name"
+                   type="text"
+                   maxlength="80"
+                   autocomplete="given-name"
+                   value="{{ form_data.first_name }}"
+                   placeholder="Nabila"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 dark:border-purple-400/30 bg-pink-50/40 dark:bg-[#17121F]/70 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+        </div>
+
+        <div>
+          <label for="reg_email" class="block text-xs font-semibold uppercase tracking-wide mb-1 opacity-85">
+            {% trans "Email (Opsional)" %}
+          </label>
+          <input id="reg_email"
+                 name="email"
+                 type="email"
+                 autocomplete="email"
+                 value="{{ form_data.email }}"
+                 placeholder="nabila@email.com"
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 dark:border-purple-400/30 bg-pink-50/40 dark:bg-[#17121F]/70 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          {% if field_errors.email %}
+            <p class="text-xs text-red-600 dark:text-red-400 mt-1">{{ field_errors.email.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="reg_password" class="block text-xs font-semibold uppercase tracking-wide mb-1 opacity-85">
+              {% trans "Password" %} *
+            </label>
+            <input id="reg_password"
+                   name="password"
+                   type="password"
+                   required
+                   autocomplete="new-password"
+                   placeholder="{% trans 'Minimal 8 karakter' %}"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 dark:border-purple-400/30 bg-pink-50/40 dark:bg-[#17121F]/70 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+            {% if field_errors.password %}
+              {% for err in field_errors.password %}
+              <p class="text-xs text-red-600 dark:text-red-400 mt-1">{{ err }}</p>
+              {% endfor %}
+            {% endif %}
+          </div>
+
+          <div>
+            <label for="reg_password_confirm" class="block text-xs font-semibold uppercase tracking-wide mb-1 opacity-85">
+              {% trans "Ulangi Password" %} *
+            </label>
+            <input id="reg_password_confirm"
+                   name="password_confirm"
+                   type="password"
+                   required
+                   autocomplete="new-password"
+                   placeholder="{% trans 'Ketik ulang password' %}"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 dark:border-purple-400/30 bg-pink-50/40 dark:bg-[#17121F]/70 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+            {% if field_errors.password_confirm %}
+              <p class="text-xs text-red-600 dark:text-red-400 mt-1">{{ field_errors.password_confirm.0 }}</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <button type="submit"
+                class="w-full py-3 px-5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer mt-2">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>{% trans "Daftar & Buka Buku Catatan" %}</span>
+        </button>
+      </form>
+
+      <p class="text-xs sm:text-sm text-center mt-5 pt-4 border-t border-pink-200/70 dark:border-purple-400/20">
+        {% trans "Sudah punya akun?" %}
+        <a href="{% url 'login' %}" class="font-bold text-pink-600 dark:text-pink-400 hover:underline ml-1">
+          {% trans "Masuk di sini" %}
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

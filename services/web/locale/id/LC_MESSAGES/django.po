@@ -1,0 +1,604 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: My Notes 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 13:30+0700\n"
+"PO-Revision-Date: 2026-12-31 13:30+0700\n"
+"Last-Translator: My Notes Engineering\n"
+"Language-Team: id\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Aksi"
+msgstr "Aksi"
+
+msgid "Anda telah keluar dari buku catatan."
+msgstr "Anda telah keluar dari buku catatan."
+
+msgid "Apa cerita atau ide hari ini?"
+msgstr "Apa cerita atau ide hari ini?"
+
+msgid "Arsip Sementara"
+msgstr "Arsip Sementara"
+
+msgid "Baca"
+msgstr "Baca"
+
+msgid "Bahasa Indonesia"
+msgstr "Bahasa Indonesia"
+
+msgid "Batal"
+msgstr "Batal"
+
+msgid "Belanja"
+msgstr "Belanja"
+
+msgid "Belum ada lembar catatan yang ditemukan"
+msgstr "Belum ada lembar catatan yang ditemukan"
+
+msgid "Belum ada pengeluaran untuk ditampilkan di grafik kategori."
+msgstr "Belum ada pengeluaran untuk ditampilkan di grafik kategori."
+
+msgid "Belum ada transaksi tercatat"
+msgstr "Belum ada transaksi tercatat"
+
+msgid "Belum punya buku catatan?"
+msgstr "Belum punya buku catatan?"
+
+msgid "Berikutnya"
+msgstr "Berikutnya"
+
+msgid "Buat Buku Catatan Baru"
+msgstr "Buat Buku Catatan Baru"
+
+msgid "Buka Buku Catatan"
+msgstr "Buka Buku Catatan"
+
+msgid "Buka kembali lembar catatan dan buku kas pribadimu."
+msgstr "Buka kembali lembar catatan dan buku kas pribadimu."
+
+msgid "Buku Catatan & Keuangan"
+msgstr "Buku Catatan & Keuangan"
+
+msgid "Buku Catatan Hidup"
+msgstr "Buku Catatan Hidup"
+
+msgid "Buku Catatan Hidupmu"
+msgstr "Buku Catatan Hidupmu"
+
+msgid "Buku Kas Pribadi"
+msgstr "Buku Kas Pribadi"
+
+msgid "Cari Judul / Isi"
+msgstr "Cari Judul / Isi"
+
+msgid "Cari Keterangan"
+msgstr "Cari Keterangan"
+
+msgid "Cari transaksi..."
+msgstr "Cari transaksi..."
+
+msgid "Catat Transaksi"
+msgstr "Catat Transaksi"
+
+msgid "Catat Transaksi Baru"
+msgstr "Catat Transaksi Baru"
+
+msgid "Catat pemasukan atau pengeluaran pertamamu di atas."
+msgstr "Catat pemasukan atau pengeluaran pertamamu di atas."
+
+msgid "Catatan"
+msgstr "Catatan"
+
+msgid "Catatan Harian"
+msgstr "Catatan Harian"
+
+msgid "Catatan baru berhasil disimpan."
+msgstr "Catatan baru berhasil disimpan."
+
+msgid "Catatan berhasil diperbarui."
+msgstr "Catatan berhasil diperbarui."
+
+msgid "Catatan berhasil dipulihkan ke Catatan Harian."
+msgstr "Catatan berhasil dipulihkan ke Catatan Harian."
+
+msgid "Catatan telah dihapus secara permanen."
+msgstr "Catatan telah dihapus secara permanen."
+
+msgid "Catatan tidak ditemukan di Sampah."
+msgstr "Catatan tidak ditemukan di Sampah."
+
+msgid "Catatan tidak ditemukan."
+msgstr "Catatan tidak ditemukan."
+
+msgid "Contoh: Makan siang"
+msgstr "Contoh: Makan siang"
+
+msgid "Contoh: nabila"
+msgstr "Contoh: nabila"
+
+msgid "Daftar & Buka Buku Catatan"
+msgstr "Daftar & Buka Buku Catatan"
+
+msgid "Daftar Akun Baru"
+msgstr "Daftar Akun Baru"
+
+msgid "Daftar Sekarang"
+msgstr "Daftar Sekarang"
+
+msgid "Dari Tanggal"
+msgstr "Dari Tanggal"
+
+msgid "Dibuat"
+msgstr "Dibuat"
+
+msgid "Dihapus"
+msgstr "Dihapus"
+
+msgid "Diperbarui"
+msgstr "Diperbarui"
+
+msgid "Dipindahkan ke Sampah"
+msgstr "Dipindahkan ke Sampah"
+
+msgid "Edit"
+msgstr "Edit"
+
+msgid "Edit Catatan"
+msgstr "Edit Catatan"
+
+msgid "Edit Transaksi"
+msgstr "Edit Transaksi"
+
+msgid "Edit Transaksi Keuangan"
+msgstr "Edit Transaksi Keuangan"
+
+msgid "Email (Opsional)"
+msgstr "Email (Opsional)"
+
+msgid "English"
+msgstr "English"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Gagal memindahkan catatan ke Sampah."
+msgstr "Gagal memindahkan catatan ke Sampah."
+
+msgid "Gagal memindahkan transaksi ke Sampah."
+msgstr "Gagal memindahkan transaksi ke Sampah."
+
+msgid "Gagal memperbarui catatan."
+msgstr "Gagal memperbarui catatan."
+
+msgid "Gagal memperbarui transaksi."
+msgstr "Gagal memperbarui transaksi."
+
+msgid "Gagal memulihkan catatan."
+msgstr "Gagal memulihkan catatan."
+
+msgid "Gagal memulihkan transaksi."
+msgstr "Gagal memulihkan transaksi."
+
+msgid "Gagal menghapus catatan secara permanen."
+msgstr "Gagal menghapus catatan secara permanen."
+
+msgid "Gagal menghapus transaksi secara permanen."
+msgstr "Gagal menghapus transaksi secara permanen."
+
+msgid "Gagal menyimpan catatan. Periksa kembali isian Anda."
+msgstr "Gagal menyimpan catatan. Periksa kembali isian Anda."
+
+msgid "Gagal menyimpan transaksi. Periksa kembali nominal dan keterangan."
+msgstr "Gagal menyimpan transaksi. Periksa kembali nominal dan keterangan."
+
+msgid "Gaji"
+msgstr "Gaji"
+
+msgid "Ganti Bahasa (ID / EN)"
+msgstr "Ganti Bahasa (ID / EN)"
+
+msgid "Halaman %(p)s dari %(total)s"
+msgstr "Halaman %(p)s dari %(total)s"
+
+msgid "Hapus"
+msgstr "Hapus"
+
+msgid "Hapus Permanen"
+msgstr "Hapus Permanen"
+
+msgid "Harian"
+msgstr "Harian"
+
+msgid "Hiburan"
+msgstr "Hiburan"
+
+msgid "Ide"
+msgstr "Ide"
+
+msgid "Ilustrasi Buku Catatan"
+msgstr "Ilustrasi Buku Catatan"
+
+msgid "Ilustrasi Celengan dan Koin"
+msgstr "Ilustrasi Celengan dan Koin"
+
+msgid "Ilustrasi Pena dan Kertas"
+msgstr "Ilustrasi Pena dan Kertas"
+
+msgid "Isi Catatan"
+msgstr "Isi Catatan"
+
+msgid "Isi data singkat di bawah ini untuk membuat akun."
+msgstr "Isi data singkat di bawah ini untuk membuat akun."
+
+msgid "Jenis"
+msgstr "Jenis"
+
+msgid "Jenis Transaksi"
+msgstr "Jenis Transaksi"
+
+msgid "Judul Catatan"
+msgstr "Judul Catatan"
+
+msgid "Judul dan isi catatan tidak boleh kosong."
+msgstr "Judul dan isi catatan tidak boleh kosong."
+
+msgid "Judul dan isi catatan wajib diisi."
+msgstr "Judul dan isi catatan wajib diisi."
+
+msgid "Kata kunci catatan..."
+msgstr "Kata kunci catatan..."
+
+msgid "Kategori"
+msgstr "Kategori"
+
+msgid "Keluar"
+msgstr "Keluar"
+
+msgid "Keluar Buku Catatan"
+msgstr "Keluar Buku Catatan"
+
+msgid "Kembali ke Catatan Harian"
+msgstr "Kembali ke Catatan Harian"
+
+msgid "Kembali ke Keuangan"
+msgstr "Kembali ke Keuangan"
+
+msgid "Kesehatan"
+msgstr "Kesehatan"
+
+msgid "Keterangan"
+msgstr "Keterangan"
+
+msgid "Keterangan transaksi wajib diisi."
+msgstr "Keterangan transaksi wajib diisi."
+
+msgid "Ketik ulang password"
+msgstr "Ketik ulang password"
+
+msgid "Keuangan"
+msgstr "Keuangan"
+
+msgid "Komposisi Kategori"
+msgstr "Komposisi Kategori"
+
+msgid "Konfirmasi Hapus Permanen"
+msgstr "Konfirmasi Hapus Permanen"
+
+msgid "Konfirmasi password tidak sama."
+msgstr "Konfirmasi password tidak sama."
+
+msgid "Lainnya"
+msgstr "Lainnya"
+
+msgid "Layanan Catatan sedang tidak dapat dihubungi sementara waktu."
+msgstr "Layanan Catatan sedang tidak dapat dihubungi sementara waktu."
+
+msgid "Layanan Keuangan sedang tidak dapat dihubungi sementara waktu."
+msgstr "Layanan Keuangan sedang tidak dapat dihubungi sementara waktu."
+
+msgid "Layanan sedang sibuk (batas waktu habis). Silakan coba sesaat lagi."
+msgstr "Layanan sedang sibuk (batas waktu habis). Silakan coba sesaat lagi."
+
+msgid ""
+"Layanan sedang tidak dapat dihubungi sementara waktu. Halaman lain tetap "
+"dapat digunakan."
+msgstr ""
+"Layanan sedang tidak dapat dihubungi sementara waktu. Halaman lain tetap "
+"dapat digunakan."
+
+msgid "Lembar Buku Kas"
+msgstr "Lembar Buku Kas"
+
+msgid "Lembar Catatan Baru"
+msgstr "Lembar Catatan Baru"
+
+msgid "Lembar Harian"
+msgstr "Lembar Harian"
+
+msgid "Makanan"
+msgstr "Makanan"
+
+msgid "Malam"
+msgstr "Malam"
+
+msgid "Masuk"
+msgstr "Masuk"
+
+msgid "Masuk di sini"
+msgstr "Masuk di sini"
+
+msgid "Masuk ke My Notes"
+msgstr "Masuk ke My Notes"
+
+msgid "Menu Utama"
+msgstr "Menu Utama"
+
+msgid "Minimal 8 karakter"
+msgstr "Minimal 8 karakter"
+
+msgid "Minuman"
+msgstr "Minuman"
+
+msgid "Mode Malam"
+msgstr "Mode Malam"
+
+msgid "Mode Terang"
+msgstr "Mode Terang"
+
+msgid "Mulai Lembar Pertama"
+msgstr "Mulai Lembar Pertama"
+
+msgid "Mulailah menulis cerita pertamamu hari ini di lembar bergaris di atas."
+msgstr ""
+"Mulailah menulis cerita pertamamu hari ini di lembar bergaris di atas."
+
+msgid "Nama Panggilan"
+msgstr "Nama Panggilan"
+
+msgid "Navigasi Bawah"
+msgstr "Navigasi Bawah"
+
+msgid "Navigasi Halaman Catatan"
+msgstr "Navigasi Halaman Catatan"
+
+msgid "Nominal"
+msgstr "Nominal"
+
+msgid "Nominal (> 0) dan keterangan transaksi wajib diisi."
+msgstr "Nominal (> 0) dan keterangan transaksi wajib diisi."
+
+msgid "Nominal (Rp)"
+msgstr "Nominal (Rp)"
+
+msgid "Nominal transaksi wajib diisi dan harus lebih besar dari Rp0."
+msgstr "Nominal transaksi wajib diisi dan harus lebih besar dari Rp0."
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Password wajib diisi."
+msgstr "Password wajib diisi."
+
+msgid "Pemasukan"
+msgstr "Pemasukan"
+
+msgid "Pemasukan vs Pengeluaran Bulanan"
+msgstr "Pemasukan vs Pengeluaran Bulanan"
+
+msgid "Pemilik Buku"
+msgstr "Pemilik Buku"
+
+msgid "Pencatat Keuangan"
+msgstr "Pencatat Keuangan"
+
+msgid "Pendaftaran gagal. Periksa kembali data Anda."
+msgstr "Pendaftaran gagal. Periksa kembali data Anda."
+
+msgid "Pengeluaran"
+msgstr "Pengeluaran"
+
+msgid "Perbandingan 6 bulan terakhir (WIB)"
+msgstr "Perbandingan 6 bulan terakhir (WIB)"
+
+msgid "Perbarui Lembar Catatan"
+msgstr "Perbarui Lembar Catatan"
+
+msgid "Pindahkan ke Sampah"
+msgstr "Pindahkan ke Sampah"
+
+msgid "Proporsi pengeluaran berdasarkan kategori"
+msgstr "Proporsi pengeluaran berdasarkan kategori"
+
+msgid "Pulihkan"
+msgstr "Pulihkan"
+
+msgid ""
+"Pulihkan lembar yang terhapus atau bersihkan daftar secara permanen. Nominal"
+" transaksi yang sudah tercatat tetap diperhitungkan pada saldo."
+msgstr ""
+"Pulihkan lembar yang terhapus atau bersihkan daftar secara permanen. Nominal"
+" transaksi yang sudah tercatat tetap diperhitungkan pada saldo."
+
+msgid "Reset Filter"
+msgstr "Reset Filter"
+
+msgid "Respons layanan tidak valid."
+msgstr "Respons layanan tidak valid."
+
+msgid ""
+"Ruang pribadi yang hangat untuk menulis cerita harian dan merapikan catatan "
+"keuanganmu setiap hari."
+msgstr ""
+"Ruang pribadi yang hangat untuk menulis cerita harian dan merapikan catatan "
+"keuanganmu setiap hari."
+
+msgid "Sampah"
+msgstr "Sampah"
+
+msgid "Sampah Catatan"
+msgstr "Sampah Catatan"
+
+msgid "Sampah Catatan bersih"
+msgstr "Sampah Catatan bersih"
+
+msgid "Sampah Keuangan"
+msgstr "Sampah Keuangan"
+
+msgid "Sampah Keuangan bersih"
+msgstr "Sampah Keuangan bersih"
+
+msgid "Sampai"
+msgstr "Sampai"
+
+msgid "Sampai Tanggal"
+msgstr "Sampai Tanggal"
+
+msgid "Sebelumnya"
+msgstr "Sebelumnya"
+
+msgid "Selamat Datang"
+msgstr "Selamat Datang"
+
+msgid "Selamat datang di My Notes! Buku catatan pribadimu sudah siap."
+msgstr "Selamat datang di My Notes! Buku catatan pribadimu sudah siap."
+
+msgid "Selamat datang kembali!"
+msgstr "Selamat datang kembali!"
+
+msgid "Semua Jenis"
+msgstr "Semua Jenis"
+
+msgid "Semua Kategori"
+msgstr "Semua Kategori"
+
+msgid ""
+"Setiap akun memiliki buku catatan dan catatan keuangan yang terisolasi dan "
+"aman."
+msgstr ""
+"Setiap akun memiliki buku catatan dan catatan keuangan yang terisolasi dan "
+"aman."
+
+msgid "Simpan Perubahan"
+msgstr "Simpan Perubahan"
+
+msgid "Simpan Transaksi"
+msgstr "Simpan Transaksi"
+
+msgid "Simpan ke Buku"
+msgstr "Simpan ke Buku"
+
+msgid "Sisa Saldo"
+msgstr "Sisa Saldo"
+
+msgid "Sudah punya akun?"
+msgstr "Sudah punya akun?"
+
+msgid "Tagihan"
+msgstr "Tagihan"
+
+msgid "Tempat Sampah"
+msgstr "Tempat Sampah"
+
+msgid "Terang"
+msgstr "Terang"
+
+msgid "Terapkan"
+msgstr "Terapkan"
+
+msgid ""
+"Terlalu banyak percobaan login gagal. Silakan tunggu beberapa menit sebelum "
+"mencoba kembali."
+msgstr ""
+"Terlalu banyak percobaan login gagal. Silakan tunggu beberapa menit sebelum "
+"mencoba kembali."
+
+msgid "Tidak ada catatan yang dihapus saat ini."
+msgstr "Tidak ada catatan yang dihapus saat ini."
+
+msgid "Tidak ada transaksi yang dihapus saat ini."
+msgstr "Tidak ada transaksi yang dihapus saat ini."
+
+msgid "Total Pemasukan"
+msgstr "Total Pemasukan"
+
+msgid "Total Pengeluaran"
+msgstr "Total Pengeluaran"
+
+msgid "Transaksi berhasil dicatat."
+msgstr "Transaksi berhasil dicatat."
+
+msgid "Transaksi berhasil diperbarui."
+msgstr "Transaksi berhasil diperbarui."
+
+msgid "Transaksi berhasil dipulihkan ke daftar Keuangan."
+msgstr "Transaksi berhasil dipulihkan ke daftar Keuangan."
+
+msgid "Transaksi telah dihapus secara permanen."
+msgstr "Transaksi telah dihapus secara permanen."
+
+msgid "Transaksi tidak ditemukan di Sampah."
+msgstr "Transaksi tidak ditemukan di Sampah."
+
+msgid "Transaksi tidak ditemukan."
+msgstr "Transaksi tidak ditemukan."
+
+msgid "Transportasi"
+msgstr "Transportasi"
+
+msgid "Tugas"
+msgstr "Tugas"
+
+msgid "Tulis Catatan Baru"
+msgstr "Tulis Catatan Baru"
+
+msgid "Tuliskan catatanmu di lembar bergaris ini..."
+msgstr "Tuliskan catatanmu di lembar bergaris ini..."
+
+msgid "Tutup"
+msgstr "Tutup"
+
+msgid "Ubah Tema"
+msgstr "Ubah Tema"
+
+msgid "Ubah mode terang atau gelap"
+msgstr "Ubah mode terang atau gelap"
+
+msgid "Ulangi Password"
+msgstr "Ulangi Password"
+
+msgid "Username"
+msgstr "Username"
+
+msgid "Username atau Email"
+msgstr "Username atau Email"
+
+msgid "Username atau password salah."
+msgstr "Username atau password salah."
+
+msgid "Username dan password wajib diisi."
+msgstr "Username dan password wajib diisi."
+
+msgid "Username wajib diisi."
+msgstr "Username wajib diisi."
+
+msgid "Waktu (WIB)"
+msgstr "Waktu (WIB)"
+
+msgid "Ya, Hapus Permanen"
+msgstr "Ya, Hapus Permanen"
+
+msgid "Yakin hapus permanen? Data tidak bisa dikembalikan"
+msgstr "Yakin hapus permanen? Data tidak bisa dikembalikan"
+
+msgid "%(total)s catatan tersimpan di bukumu"
+msgid_plural "%(total)s catatan tersimpan di bukumu"
+msgstr[0] "%(total)s catatan tersimpan di bukumu"
+
+msgid "%(total)s transaksi tercatat aktif"
+msgid_plural "%(total)s transaksi tercatat aktif"
+msgstr[0] "%(total)s transaksi tercatat aktif"

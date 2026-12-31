@@ -1,0 +1,603 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: My Notes 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 13:30+0700\n"
+"PO-Revision-Date: 2026-12-31 13:30+0700\n"
+"Last-Translator: My Notes Engineering\n"
+"Language-Team: en\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Aksi"
+msgstr "Actions"
+
+msgid "Anda telah keluar dari buku catatan."
+msgstr "You have logged out of your notebook."
+
+msgid "Apa cerita atau ide hari ini?"
+msgstr "What's your story or idea today?"
+
+msgid "Arsip Sementara"
+msgstr "Temporary Archive"
+
+msgid "Baca"
+msgstr "Read"
+
+msgid "Bahasa Indonesia"
+msgstr "Indonesian"
+
+msgid "Batal"
+msgstr "Cancel"
+
+msgid "Belanja"
+msgstr "Shopping"
+
+msgid "Belum ada lembar catatan yang ditemukan"
+msgstr "No note sheets found yet"
+
+msgid "Belum ada pengeluaran untuk ditampilkan di grafik kategori."
+msgstr "No expenses recorded yet for the category chart."
+
+msgid "Belum ada transaksi tercatat"
+msgstr "No transactions recorded yet"
+
+msgid "Belum punya buku catatan?"
+msgstr "Don't have a notebook yet?"
+
+msgid "Berikutnya"
+msgstr "Next"
+
+msgid "Buat Buku Catatan Baru"
+msgstr "Create a New Notebook"
+
+msgid "Buka Buku Catatan"
+msgstr "Open My Notebook"
+
+msgid "Buka kembali lembar catatan dan buku kas pribadimu."
+msgstr "Reopen your personal note sheets and cash ledger."
+
+msgid "Buku Catatan & Keuangan"
+msgstr "Notebook & Finance Tracker"
+
+msgid "Buku Catatan Hidup"
+msgstr "Living Digital Notebook"
+
+msgid "Buku Catatan Hidupmu"
+msgstr "Your Living Notebook"
+
+msgid "Buku Kas Pribadi"
+msgstr "Personal Cashbook"
+
+msgid "Cari Judul / Isi"
+msgstr "Search Title / Content"
+
+msgid "Cari Keterangan"
+msgstr "Search Description"
+
+msgid "Cari transaksi..."
+msgstr "Search transactions..."
+
+msgid "Catat Transaksi"
+msgstr "Record Transaction"
+
+msgid "Catat Transaksi Baru"
+msgstr "Record New Transaction"
+
+msgid "Catat pemasukan atau pengeluaran pertamamu di atas."
+msgstr "Record your first income or expense above."
+
+msgid "Catatan"
+msgstr "Notes"
+
+msgid "Catatan Harian"
+msgstr "Daily Notes"
+
+msgid "Catatan baru berhasil disimpan."
+msgstr "New note saved successfully."
+
+msgid "Catatan berhasil diperbarui."
+msgstr "Note updated successfully."
+
+msgid "Catatan berhasil dipulihkan ke Catatan Harian."
+msgstr "Note restored to Daily Notes."
+
+msgid "Catatan telah dihapus secara permanen."
+msgstr "Note permanently deleted."
+
+msgid "Catatan tidak ditemukan di Sampah."
+msgstr "Note not found in Trash."
+
+msgid "Catatan tidak ditemukan."
+msgstr "Note not found."
+
+msgid "Contoh: Makan siang"
+msgstr "Example: Lunch"
+
+msgid "Contoh: nabila"
+msgstr "Example: nabila"
+
+msgid "Daftar & Buka Buku Catatan"
+msgstr "Sign Up & Open Notebook"
+
+msgid "Daftar Akun Baru"
+msgstr "Create New Account"
+
+msgid "Daftar Sekarang"
+msgstr "Create One Now"
+
+msgid "Dari Tanggal"
+msgstr "From Date"
+
+msgid "Dibuat"
+msgstr "Created"
+
+msgid "Dihapus"
+msgstr "Deleted"
+
+msgid "Diperbarui"
+msgstr "Updated"
+
+msgid "Dipindahkan ke Sampah"
+msgstr "Moved to Trash"
+
+msgid "Edit"
+msgstr "Edit"
+
+msgid "Edit Catatan"
+msgstr "Edit Note"
+
+msgid "Edit Transaksi"
+msgstr "Edit Transaction"
+
+msgid "Edit Transaksi Keuangan"
+msgstr "Edit Financial Transaction"
+
+msgid "Email (Opsional)"
+msgstr "Email (Optional)"
+
+msgid "English"
+msgstr "English"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Gagal memindahkan catatan ke Sampah."
+msgstr "Failed to move note to Trash."
+
+msgid "Gagal memindahkan transaksi ke Sampah."
+msgstr "Failed to move transaction to Trash."
+
+msgid "Gagal memperbarui catatan."
+msgstr "Failed to update note."
+
+msgid "Gagal memperbarui transaksi."
+msgstr "Failed to update transaction."
+
+msgid "Gagal memulihkan catatan."
+msgstr "Failed to restore note."
+
+msgid "Gagal memulihkan transaksi."
+msgstr "Failed to restore transaction."
+
+msgid "Gagal menghapus catatan secara permanen."
+msgstr "Failed to permanently delete note."
+
+msgid "Gagal menghapus transaksi secara permanen."
+msgstr "Failed to permanently delete transaction."
+
+msgid "Gagal menyimpan catatan. Periksa kembali isian Anda."
+msgstr "Failed to save note. Please check your inputs."
+
+msgid "Gagal menyimpan transaksi. Periksa kembali nominal dan keterangan."
+msgstr "Failed to save transaction. Please check amount and description."
+
+msgid "Gaji"
+msgstr "Salary"
+
+msgid "Ganti Bahasa (ID / EN)"
+msgstr "Switch Language (ID / EN)"
+
+msgid "Halaman %(p)s dari %(total)s"
+msgstr "Page %(p)s of %(total)s"
+
+msgid "Hapus"
+msgstr "Delete"
+
+msgid "Hapus Permanen"
+msgstr "Delete Permanently"
+
+msgid "Harian"
+msgstr "Daily"
+
+msgid "Hiburan"
+msgstr "Entertainment"
+
+msgid "Ide"
+msgstr "Idea"
+
+msgid "Ilustrasi Buku Catatan"
+msgstr "Notebook Illustration"
+
+msgid "Ilustrasi Celengan dan Koin"
+msgstr "Piggy Bank and Coin Illustration"
+
+msgid "Ilustrasi Pena dan Kertas"
+msgstr "Pen and Paper Illustration"
+
+msgid "Isi Catatan"
+msgstr "Note Content"
+
+msgid "Isi data singkat di bawah ini untuk membuat akun."
+msgstr "Fill in the short details below to create your account."
+
+msgid "Jenis"
+msgstr "Type"
+
+msgid "Jenis Transaksi"
+msgstr "Transaction Type"
+
+msgid "Judul Catatan"
+msgstr "Note Title"
+
+msgid "Judul dan isi catatan tidak boleh kosong."
+msgstr "Note title and content cannot be empty."
+
+msgid "Judul dan isi catatan wajib diisi."
+msgstr "Note title and content are required."
+
+msgid "Kata kunci catatan..."
+msgstr "Search keywords..."
+
+msgid "Kategori"
+msgstr "Category"
+
+msgid "Keluar"
+msgstr "Out"
+
+msgid "Keluar Buku Catatan"
+msgstr "Close Notebook (Log Out)"
+
+msgid "Kembali ke Catatan Harian"
+msgstr "Back to Daily Notes"
+
+msgid "Kembali ke Keuangan"
+msgstr "Back to Finance"
+
+msgid "Kesehatan"
+msgstr "Health"
+
+msgid "Keterangan"
+msgstr "Description"
+
+msgid "Keterangan transaksi wajib diisi."
+msgstr "Transaction description is required."
+
+msgid "Ketik ulang password"
+msgstr "Retype your password"
+
+msgid "Keuangan"
+msgstr "Finance"
+
+msgid "Komposisi Kategori"
+msgstr "Category Composition"
+
+msgid "Konfirmasi Hapus Permanen"
+msgstr "Confirm Permanent Deletion"
+
+msgid "Konfirmasi password tidak sama."
+msgstr "Password confirmation does not match."
+
+msgid "Lainnya"
+msgstr "Other"
+
+msgid "Layanan Catatan sedang tidak dapat dihubungi sementara waktu."
+msgstr "Notes Service is temporarily unreachable."
+
+msgid "Layanan Keuangan sedang tidak dapat dihubungi sementara waktu."
+msgstr "Finance Service is temporarily unreachable."
+
+msgid "Layanan sedang sibuk (batas waktu habis). Silakan coba sesaat lagi."
+msgstr "Service is busy (request timed out). Please try again shortly."
+
+msgid ""
+"Layanan sedang tidak dapat dihubungi sementara waktu. Halaman lain tetap "
+"dapat digunakan."
+msgstr "Service is temporarily unreachable. Other pages remain available."
+
+msgid "Lembar Buku Kas"
+msgstr "Cash Ledger Sheet"
+
+msgid "Lembar Catatan Baru"
+msgstr "New Note Sheet"
+
+msgid "Lembar Harian"
+msgstr "Daily Sheets"
+
+msgid "Makanan"
+msgstr "Food"
+
+msgid "Malam"
+msgstr "Night"
+
+msgid "Masuk"
+msgstr "Sign In"
+
+msgid "Masuk di sini"
+msgstr "Sign in here"
+
+msgid "Masuk ke My Notes"
+msgstr "Sign In to My Notes"
+
+msgid "Menu Utama"
+msgstr "Main Menu"
+
+msgid "Minimal 8 karakter"
+msgstr "At least 8 characters"
+
+msgid "Minuman"
+msgstr "Drink"
+
+msgid "Mode Malam"
+msgstr "Night Mode"
+
+msgid "Mode Terang"
+msgstr "Light Mode"
+
+msgid "Mulai Lembar Pertama"
+msgstr "Start Your First Page"
+
+msgid "Mulailah menulis cerita pertamamu hari ini di lembar bergaris di atas."
+msgstr "Start writing your first story today on the ruled sheet above."
+
+msgid "Nama Panggilan"
+msgstr "Display Name"
+
+msgid "Navigasi Bawah"
+msgstr "Bottom Navigation"
+
+msgid "Navigasi Halaman Catatan"
+msgstr "Notes Page Navigation"
+
+msgid "Nominal"
+msgstr "Amount"
+
+msgid "Nominal (> 0) dan keterangan transaksi wajib diisi."
+msgstr "Positive amount (> 0) and description are required."
+
+msgid "Nominal (Rp)"
+msgstr "Amount (Rp)"
+
+msgid "Nominal transaksi wajib diisi dan harus lebih besar dari Rp0."
+msgstr "Transaction amount is required and must be greater than Rp0."
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Password wajib diisi."
+msgstr "Password is required."
+
+msgid "Pemasukan"
+msgstr "Income"
+
+msgid "Pemasukan vs Pengeluaran Bulanan"
+msgstr "Monthly Income vs Expense"
+
+msgid "Pemilik Buku"
+msgstr "Notebook Owner"
+
+msgid "Pencatat Keuangan"
+msgstr "Finance Tracker"
+
+msgid "Pendaftaran gagal. Periksa kembali data Anda."
+msgstr "Registration failed. Please check your inputs."
+
+msgid "Pengeluaran"
+msgstr "Expense"
+
+msgid "Perbandingan 6 bulan terakhir (WIB)"
+msgstr "Last 6 months comparison (WIB)"
+
+msgid "Perbarui Lembar Catatan"
+msgstr "Update Note Sheet"
+
+msgid "Pindahkan ke Sampah"
+msgstr "Move to Trash"
+
+msgid "Proporsi pengeluaran berdasarkan kategori"
+msgstr "Expense share by category"
+
+msgid "Pulihkan"
+msgstr "Restore"
+
+msgid ""
+"Pulihkan lembar yang terhapus atau bersihkan daftar secara permanen. Nominal"
+" transaksi yang sudah tercatat tetap diperhitungkan pada saldo."
+msgstr ""
+"Restore deleted items or permanently clear the list. Recorded transaction "
+"amounts remain accounted for in your balance."
+
+msgid "Reset Filter"
+msgstr "Reset Filter"
+
+msgid "Respons layanan tidak valid."
+msgstr "Invalid service response."
+
+msgid ""
+"Ruang pribadi yang hangat untuk menulis cerita harian dan merapikan catatan "
+"keuanganmu setiap hari."
+msgstr ""
+"A warm personal space to write your daily stories and organize your finances"
+" every day."
+
+msgid "Sampah"
+msgstr "Trash"
+
+msgid "Sampah Catatan"
+msgstr "Notes Trash"
+
+msgid "Sampah Catatan bersih"
+msgstr "Notes Trash is empty"
+
+msgid "Sampah Keuangan"
+msgstr "Finance Trash"
+
+msgid "Sampah Keuangan bersih"
+msgstr "Finance Trash is empty"
+
+msgid "Sampai"
+msgstr "To"
+
+msgid "Sampai Tanggal"
+msgstr "To Date"
+
+msgid "Sebelumnya"
+msgstr "Previous"
+
+msgid "Selamat Datang"
+msgstr "Welcome"
+
+msgid "Selamat datang di My Notes! Buku catatan pribadimu sudah siap."
+msgstr "Welcome to My Notes! Your personal notebook is ready."
+
+msgid "Selamat datang kembali!"
+msgstr "Welcome back!"
+
+msgid "Semua Jenis"
+msgstr "All Types"
+
+msgid "Semua Kategori"
+msgstr "All Categories"
+
+msgid ""
+"Setiap akun memiliki buku catatan dan catatan keuangan yang terisolasi dan "
+"aman."
+msgstr "Every account gets an isolated, private notebook and finance ledger."
+
+msgid "Simpan Perubahan"
+msgstr "Save Changes"
+
+msgid "Simpan Transaksi"
+msgstr "Save Transaction"
+
+msgid "Simpan ke Buku"
+msgstr "Save to Notebook"
+
+msgid "Sisa Saldo"
+msgstr "Remaining Balance"
+
+msgid "Sudah punya akun?"
+msgstr "Already have an account?"
+
+msgid "Tagihan"
+msgstr "Bills"
+
+msgid "Tempat Sampah"
+msgstr "Trash Bin"
+
+msgid "Terang"
+msgstr "Light"
+
+msgid "Terapkan"
+msgstr "Apply"
+
+msgid ""
+"Terlalu banyak percobaan login gagal. Silakan tunggu beberapa menit sebelum "
+"mencoba kembali."
+msgstr ""
+"Too many failed login attempts. Please wait a few minutes before trying "
+"again."
+
+msgid "Tidak ada catatan yang dihapus saat ini."
+msgstr "There are no deleted notes right now."
+
+msgid "Tidak ada transaksi yang dihapus saat ini."
+msgstr "There are no deleted transactions right now."
+
+msgid "Total Pemasukan"
+msgstr "Total Income"
+
+msgid "Total Pengeluaran"
+msgstr "Total Expense"
+
+msgid "Transaksi berhasil dicatat."
+msgstr "Transaction recorded successfully."
+
+msgid "Transaksi berhasil diperbarui."
+msgstr "Transaction updated successfully."
+
+msgid "Transaksi berhasil dipulihkan ke daftar Keuangan."
+msgstr "Transaction restored to the Finance list."
+
+msgid "Transaksi telah dihapus secara permanen."
+msgstr "Transaction permanently deleted."
+
+msgid "Transaksi tidak ditemukan di Sampah."
+msgstr "Transaction not found in Trash."
+
+msgid "Transaksi tidak ditemukan."
+msgstr "Transaction not found."
+
+msgid "Transportasi"
+msgstr "Transport"
+
+msgid "Tugas"
+msgstr "Task"
+
+msgid "Tulis Catatan Baru"
+msgstr "Write New Note"
+
+msgid "Tuliskan catatanmu di lembar bergaris ini..."
+msgstr "Write your thoughts on this ruled sheet..."
+
+msgid "Tutup"
+msgstr "Close"
+
+msgid "Ubah Tema"
+msgstr "Switch Theme"
+
+msgid "Ubah mode terang atau gelap"
+msgstr "Switch light or dark mode"
+
+msgid "Ulangi Password"
+msgstr "Confirm Password"
+
+msgid "Username"
+msgstr "Username"
+
+msgid "Username atau Email"
+msgstr "Username or Email"
+
+msgid "Username atau password salah."
+msgstr "Incorrect username or password."
+
+msgid "Username dan password wajib diisi."
+msgstr "Username and password are required."
+
+msgid "Username wajib diisi."
+msgstr "Username is required."
+
+msgid "Waktu (WIB)"
+msgstr "Time (WIB)"
+
+msgid "Ya, Hapus Permanen"
+msgstr "Yes, Delete Permanently"
+
+msgid "Yakin hapus permanen? Data tidak bisa dikembalikan"
+msgstr ""
+"Are you sure you want to permanently delete this? This data cannot be "
+"recovered"
+
+msgid "%(total)s catatan tersimpan di bukumu"
+msgid_plural "%(total)s catatan tersimpan di bukumu"
+msgstr[0] "%(total)s note saved in your notebook"
+msgstr[1] "%(total)s notes saved in your notebook"
+
+msgid "%(total)s transaksi tercatat aktif"
+msgid_plural "%(total)s transaksi tercatat aktif"
+msgstr[0] "%(total)s active transaction recorded"
+msgstr[1] "%(total)s active transactions recorded"
